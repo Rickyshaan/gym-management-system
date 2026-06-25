@@ -1,49 +1,45 @@
 # Gym Management System
 
-A simple, local Gym Management System built with Node.js, Express, and MySQL. This application allows gym administrators to manage members, trainers, equipment, payments, and supplements.
+A web-based gym management system built with Node.js and Express. Handles member management, trainer assignments, equipment tracking, payments, and supplements.
 
 ## Features
-
-- **Authentication**: Secure login system.
-- **User Management**: Register and manage gym members, including their contact information and assigned trainer.
-- **Trainer Management**: Manage trainer details and assignments.
-- **Equipment Tracking**: Keep track of gym equipment, types, and manufacturers.
-- **Payment & Plans**: Record user payments, subscription plans, and any additional supplement charges.
-- **Supplement Tracking**: Manage inventory of supplements and dietary products.
+- Member registration and login with session-based auth
+- Manage trainers, equipment, and supplements
+- Payment tracking
+- Simple HTML frontend with dashboard
 
 ## Tech Stack
+- **Backend:** Node.js, Express
+- **Database:** MySQL
+- **Frontend:** HTML, CSS
 
-- **Backend**: Node.js, Express.js
-- **Database**: MySQL (using `mysql2` module)
-- **Frontend**: HTML, CSS (served statically)
+## Getting Started
+
+```bash
+npm install
+node app.js
+```
+
+Open `http://localhost:3000` in your browser.
 
 ## Project Structure
+```
+gym-management-system/
+├── app.js
+├── db/database.js
+├── routes/
+│   ├── auth.js
+│   ├── user.js
+│   ├── trainer.js
+│   ├── equipment.js
+│   ├── payment.js
+│   └── supplement.js
+└── public/
+    ├── index.html
+    ├── login.html
+    └── dashboard.html
+```
 
-- `app.js`: Main application entry point and server configuration.
-- `routes/`: Express routes for different entities (`auth`, `user`, `trainer`, `equipment`, `payment`, `supplement`).
-- `public/`: Static front-end assets (HTML, CSS).
-- `db/`: Database configuration (`database.js`) and setup scripts (`setup.sql`).
-
-## Installation & Setup
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Rickyshaan/Gym-management-app.git
-   cd Gym-management-app
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Database Setup:**
-   - Ensure you have MySQL installed and running locally.
-   - Execute the SQL script located in `db/setup.sql` to create the `gymdb` database and all required tables.
-   - You may need to update the connection credentials in `db/database.js` to match your local MySQL setup.
-
-4. **Start the Application:**
-   ```bash
-   npm start
-   ```
-   The server will start and be accessible at `http://localhost:3000`.
+## Requirements
+- Node.js v18+
+- MySQL running locally
